@@ -21,3 +21,10 @@ dist/
 build/
 .coverage
 htmlcov/
+
+# Local-only — kept on disk, not versioned.
+# Recording/verification helpers and the written deliverables (Sections A/C/D/E
+# are submitted separately per the checklist).
+demos/run_presentation.py
+scripts/
+docs/

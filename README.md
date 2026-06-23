@@ -29,9 +29,6 @@ python demos/demo_ratelimit.py        # harness retrying a simulated rate-limit 
 python demos/demo_swarm_failure.py    # swarm running with a sub-agent failure
 python demos/demo_loop_guard.py       # incident workflow hitting its loop guard
 
-# …or run all three demos + the test suite in one go (used for the walkthrough):
-python demos/run_presentation.py --no-pause   # omit the flag to pause between sections
-
 # Run the API:
 uvicorn care_os.api:app --reload      # then POST /intake, POST /incident
 
@@ -150,19 +147,17 @@ writes to a tmp dir. Highlights: the harness rejects off-schema output, does **n
 retry a `400`, grows its backoff, honors `Retry-After`, falls back on timeout, and
 short-circuits on an open breaker; redaction masks a field nested inside a list; the
 audit chain detects tampering; the swarm degrades gracefully; the incident loop escalates
-at its guard. See `Section-D-Testing-DevWorkflow.md` for how AI was used to generate and
+at its guard. See the Section D written response for how AI was used to generate and
 critique these (including a generated test that was rejected and rewritten).
 
 ---
 
 ## Written deliverables
 
-The assessment's written sections accompany this repo (in `docs/`):
-
-- `Section-A-Conceptual.md` — provider resilience, agent design, n8n vs custom code.
-- `Section-C-Security.md` — auth architecture + self-audit (matches this build).
-- `Section-D-Testing-DevWorkflow.md` — AI-assisted testing + developer workflow.
-- `Section-E-Behavioral.md` — behavioral answers.
+This repository is the Section B deliverable (working code + README). The written
+responses — Section A (conceptual), Section C (auth & security audit), Section D
+(AI-assisted testing & developer workflow), and Section E (behavioral) — are
+submitted separately, per the assessment checklist.
 
 ---
 
