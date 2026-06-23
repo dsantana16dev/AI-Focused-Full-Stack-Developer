@@ -23,7 +23,7 @@ def pause() -> None:
     if NO_PAUSE:
         return
     try:
-        input("\n   [Enter para continuar]\n")
+        input("\n   [next]\n")
     except EOFError:
         pass
 
@@ -79,9 +79,9 @@ def main() -> int:
     _clean_audit()
 
     # Architecture — show the diagram and the two key modules' summaries.
-    show("ARQUITETURA — README.md (diagrama)", _readme_diagram())
-    show("ARQUITETURA — care_os/harness.py", _docstring("care_os/harness.py"))
-    show("ARQUITETURA — care_os/providers.py", _docstring("care_os/providers.py"))
+    show("ARCHITECTURE — README.md (diagram)", _readme_diagram())
+    show("ARCHITECTURE — care_os/harness.py", _docstring("care_os/harness.py"))
+    show("ARCHITECTURE — care_os/providers.py", _docstring("care_os/providers.py"))
 
     # Demos — the three required video moments.
     run_demo("DEMO 1 — harness retrying a simulated rate-limit (429)", ["demos/demo_ratelimit.py"])
@@ -89,11 +89,11 @@ def main() -> int:
     run_demo("DEMO 3 — incident workflow hitting its loop guard", ["demos/demo_loop_guard.py"])
 
     # Tests.
-    run_demo("TESTES — full deterministic suite", ["-m", "pytest"])
+    run_demo("TESTS — full deterministic suite", ["-m", "pytest"])
 
     _clean_audit()
     print("\n" + "=" * 70)
-    print("  Apresentacao concluida.")
+    print("  Presentation complete.")
     print("=" * 70)
     return 0
 
