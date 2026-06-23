@@ -24,6 +24,8 @@ class SubAgent:
     tool_name: str = ""
     #: The agent's output contract.
     output_schema: type[BaseModel]
+    #: The agent's input contract (validated by the harness on every call).
+    input_model: type[BaseModel] = IntakeForm
     #: System framing for the LLM call.
     system: str = ""
 
@@ -43,5 +45,7 @@ class SubAgent:
             output_schema=self.output_schema,
             tool_name=self.tool_name,
             system=self.system,
+            input_model=self.input_model,
+            input_payload=form.model_dump(),
             request_id=request_id,
         )

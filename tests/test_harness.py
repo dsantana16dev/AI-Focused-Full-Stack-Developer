@@ -15,6 +15,7 @@ import pytest
 from care_os.providers import MockProvider
 from care_os.schemas import (
     CircuitBreakerOpenError,
+    IntakeForm,
     MedicalSummary,
     NonRetryableProviderError,
     RetryableProviderError,
@@ -102,6 +103,35 @@ def test_harness_rejects_offschema_output(harness_factory, settings_factory):
 
     with pytest.raises(SchemaValidationError):
         harness.run(prompt="x", output_schema=MedicalSummary, tool_name="MedicalSummary")
+
+
+def test_harness_validates_input_before_calling_provider(harness_factory):
+    # Bad input must fail fast — the provider should never be called.
+    provider = FlakyProvider(RetryableProviderError("must not be called", status_code=429))
+    harness = harness_factory(provider=provider)
+
+    with pytest.raises(SchemaValidationError):
+        harness.run(
+            prompt="x",
+            output_schema=MedicalSummary,
+            tool_name="MedicalSummary",
+            input_model=IntakeForm,
+            input_payload={"resident_name": "only-this-field"},  # missing required fields
+        )
+    assert provider.calls == 0
+
+
+def test_emits_request_and_response_log_events(harness_factory, settings_factory, caplog):
+    caplog.set_level(logging.INFO)
+    settings = settings_factory()
+    provider = MockProvider(settings)
+    provider.set_response("MedicalSummary", VALID_SUMMARY_PAYLOAD)
+    harness = harness_factory(settings=settings, provider=provider)
+
+    harness.run(prompt="x", output_schema=MedicalSummary, tool_name="MedicalSummary")
+
+    assert "llm_request" in caplog.text   # request logged
+    assert "llm_success" in caplog.text   # response logged
 
 
 # --- retry / backoff classification --------------------------------------- #

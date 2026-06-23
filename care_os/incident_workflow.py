@@ -83,6 +83,8 @@ class IncidentWorkflow:
             output_schema=IncidentClassification,
             tool_name="IncidentClassification",
             system="Classify the incident for a residential care facility.",
+            input_model=IncidentReport,
+            input_payload=report.model_dump(),
             fallback=IncidentClassification(
                 incident_type="unknown", severity="unknown",
                 rationale="classifier unavailable; routing to human triage",
@@ -105,6 +107,8 @@ class IncidentWorkflow:
                 output_schema=IncidentValidation,
                 tool_name="IncidentValidation",
                 system="Confirm every required field on the incident report is present.",
+                input_model=IncidentReport,
+                input_payload=report.model_dump(),
                 request_id=trace_id,
             )
             last_validation = validation

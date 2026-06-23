@@ -123,6 +123,14 @@ class LLMHarness:
                     "input failed schema validation", errors=exc.errors()
                 ) from exc
 
+        # Request logging (response is logged on success/retry/failure below).
+        # The raw prompt is deliberately NOT logged — it carries PHI; we log the
+        # request's metadata only, redacted like everything else.
+        log_event(
+            self.logger, "llm_request",
+            request_id=request_id, tool=name, provider=self.provider.key, system=system,
+        )
+
         tool_schema = to_strict_tool_schema(
             output_schema, name=name, description=tool_description or output_schema.__doc__ or name
         )

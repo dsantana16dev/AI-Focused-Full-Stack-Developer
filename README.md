@@ -139,7 +139,7 @@ code paths in the production logic. The same flags work on the API.
 ## Testing
 
 ```bash
-python -m pytest      # 27 tests
+python -m pytest      # 29 tests
 ```
 
 Tests are deterministic — `sleep` and the jitter RNG are injected, and the audit log
