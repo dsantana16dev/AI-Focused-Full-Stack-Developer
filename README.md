@@ -29,6 +29,9 @@ python demos/demo_ratelimit.py        # harness retrying a simulated rate-limit 
 python demos/demo_swarm_failure.py    # swarm running with a sub-agent failure
 python demos/demo_loop_guard.py       # incident workflow hitting its loop guard
 
+# …or run all three demos + the test suite in one go (used for the walkthrough):
+python demos/run_presentation.py --no-pause   # omit the flag to pause between sections
+
 # Run the API:
 uvicorn care_os.api:app --reload      # then POST /intake, POST /incident
 
