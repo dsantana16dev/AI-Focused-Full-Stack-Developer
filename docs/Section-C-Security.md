@@ -52,11 +52,9 @@
 
 - **Schema validation on every LLM call, input and output** (the harness enforces it). Malformed or unexpected output is rejected, not propagated — this also blunts a class of injection where the model is coaxed off-format.
 - **Redaction in logs and traces** — sensitive fields are masked before anything is written (B1 requirement), keeping PHI and secrets out of the log store.
-- **Secrets in a manager, not in code**, accessed through one typed boundary (see C1).
-- **Loop guards + budget caps** — the incident workflow's max-iteration guard and the swarm's depth/budget limits directly mitigate runaway loops and denial-of-wallet.
+- **Secrets read through a single typed config boundary** (Pydantic `BaseSettings`), git-ignored and never logged; in production they live in a secrets manager injected as environment variables (see C1).
+- **Loop guard** — the incident workflow's max-iteration guard directly mitigates runaway validation loops. The intake swarm has a fixed, non-recursive set of sub-agents (no unbounded fan-out). An explicit per-run token/cost budget cap is listed under "with more time" below.
 - **Human escalation on low confidence / non-convergence** — bounds excessive agency: consequential actions don't auto-fire when the system is uncertain.
-- **Idempotency on writes** so a retried action can't double-create a record or double-send a notification.
-- **Least-privilege DB user + parameterized queries** at the persistence boundary.
 
 ### What I'd address first with more time (honest prioritization)
 
@@ -64,6 +62,8 @@
 2. **PII minimization before the provider call.** Redact or tokenize identifiers *before* sending to the LLM where the task allows, and use the provider's zero-retention / enterprise data terms so PHI isn't retained for training.
 3. **Full AuthN/AuthZ + per-tenant rate limiting** on the trigger endpoints (a take-home typically ships this minimal).
 4. **A written threat model + a dependency/SAST scan in CI** (e.g. `pip-audit`, `bandit`, Dependabot) to catch the surfaces this manual pass missed.
+5. **Idempotency + durable persistence.** Idempotency keys on every side-effecting write — so a retried intake or incident can't double-create a record or double-send a regulatory notification — backed by a datastore accessed through a least-privilege DB user with parameterized queries at the persistence boundary. (This build keeps results in the response plus the append-only audit log; the typed config boundary is the seam where the datastore plugs in.)
+6. **Per-run token / cost budget caps** to bound denial-of-wallet beyond the existing loop guard.
 
 ### Audit logging to satisfy a compliance review
 

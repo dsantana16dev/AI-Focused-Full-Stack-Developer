@@ -37,10 +37,6 @@ class Provider(Protocol):
         ...
 
 
-# Type of a scripted mock response: a dict, or a callable taking the prompt.
-MockResponse = "dict[str, Any] | Callable[[str], dict[str, Any]]"
-
-
 class MockProvider:
     """Offline provider with deterministic, registerable responses.
 
